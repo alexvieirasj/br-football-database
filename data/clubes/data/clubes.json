@@ -1,0 +1,55 @@
+
+{
+  "versao_schema": "1.0",
+  "data_ultima_alteracao": "2026-12-26",
+  "total_clubes": 2,
+  "clubes": [
+    {
+      "id": "CLB-000001",
+      "nome": "Sport Club Internacional",
+      "nome_abreviado": "Internacional",
+      "sigla": "SCI",
+      "fundacao": "1909-04-04",
+      "pais": "BR",
+      "estado": "RS",
+      "cidade": "Porto Alegre",
+      "cores": [
+        "#E5050F",
+        "#FFFFFF"
+      ],
+      "escudo": null,
+      "situacao": "ativo",
+      "categorias": [
+        "profissional",
+        "base"
+      ],
+      "site": "https://www.internacional.com.br",
+      "data_ultima_alteracao": "2026-12-26",
+      "versao_schema": "1.0"
+    },
+    {
+      "id": "CLB-000002",
+      "nome": "Grêmio Foot-Ball Porto Alegrense",
+      "nome_abreviado": "Grêmio",
+      "sigla": "GFBPA",
+      "fundacao": "1903-09-15",
+      "pais": "BR",
+      "estado": "RS",
+      "cidade": "Porto Alegre",
+      "cores": [
+        "#0099CC",
+        "#000000",
+        "#FFFFFF"
+      ],
+      "escudo": null,
+      "situacao": "ativo",
+      "categorias": [
+        "profissional",
+        "base"
+      ],
+      "site": "https://gremio.net",
+      "data_ultima_alteracao": "2026-12-26",
+      "versao_schema": "1.0"
+    }
+  ]
+}
