@@ -1,12 +1,11 @@
 # 🇧🇷 Brazilian Football Database ⚽
 
 <p align="center">
-    <img alt="Origem Projeto" src="https://img.shields.io/badge/status-development-informational">
-    <img alt="Data Format" src="https://img.shields.io/badge/data-JSON-brightgreen">        
-    <img alt="Version" src="https://img.shields.io/badge/version-1.0-yellow">  
-    <img alt="GitHub Last Commit" src="https://img.shields.io/github/last-commit/alexvieirasj/br-football-database"> 
-    <img alt="License" src="https://img.shields.io/badge/license-to be Defined-green"> 
-    <img alt="Origem Projeto" src="https://img.shields.io/badge/Status-Development-informational">
+  <img alt="Project Status" src="https://img.shields.io/badge/status-development-informational">
+  <img alt="Data Format" src="https://img.shields.io/badge/data-JSON-brightgreen">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0-yellow">
+  <img alt="GitHub Last Commit" src="https://img.shields.io/github/last-commit/alexvieirasj/br-football-database">
+  <img alt="License" src="https://img.shields.io/badge/license-to%20be%20defined-green">
 </p>
 
 ## 💻 Sobre o projeto
@@ -24,24 +23,21 @@ Os dados serão disponibilizados no formato JSON, com possibilidade de utilizaç
 - Reunir clubes de futebol masculino de todos os estados brasileiros.
 - Incluir clubes existentes e históricos.
 - Identificar a situação atual de cada clube.
-- Padronizar as informações em arquivos JSON.
+- Padronizar as informações em um único arquivo JSON.
 - Disponibilizar os dados gratuitamente para a comunidade.
 - Permitir contribuições e correções por meio do GitHub.
 - Construir uma base que possa ser utilizada em diferentes aplicações.
 
 ## 📁 Estrutura do projeto
 
-Os dados serão organizados individualmente, com um arquivo JSON para cada clube.
+Os dados serão organizados em um único arquivo JSON, contendo todos os clubes cadastrados.
 
 ```text
 br-football-database/
 ├── data/
-│   └── clubes/
-│       ├── CLB-000001.json
-│       ├── CLB-000002.json
-│       └── CLB-000003.json
+│   └── clubes.json
 ├── schemas/
-│   └── clube.schema.json
+│   └── clubes.schema.json
 ├── README.md
 ├── CONTRIBUTING.md
 └── LICENSE
@@ -57,24 +53,34 @@ Exemplo:
 
 ```json
 {
-  "id": "CLB-000001",
-  "nome": "Sport Club Internacional",
-  "nome_abreviado": "Internacional",
-  "sigla": "SCI",
-  "fundacao": "1909-04-04",
-  "pais": "BR",
-  "estado": "RS",
-  "cidade": "Porto Alegre",
-  "cores": [],
-  "escudo": null,
-  "situacao": "ativo",
-  "categorias": [
-    "profissional",
-    "base"
-  ],
-  "site": "https://www.internacional.com.br",
+  "versao_schema": "1.0",
   "data_ultima_alteracao": "2026-12-26",
-  "versao_schema": "1.0"
+  "total_clubes": 1,
+  "clubes": [
+    {
+      "id": "CLB-000001",
+      "nome": "Sport Club Internacional",
+      "nome_abreviado": "Internacional",
+      "sigla": "SCI",
+      "fundacao": "1909-04-04",
+      "pais": "BR",
+      "estado": "RS",
+      "cidade": "Porto Alegre",
+      "cores": [
+        "#E5050F",
+        "#FFFFFF"
+      ],
+      "escudo": null,
+      "situacao": "ativo",
+      "categorias": [
+        "profissional",
+        "base"
+      ],
+      "site": "https://www.internacional.com.br",
+      "data_ultima_alteracao": "2026-12-26",
+      "versao_schema": "1.0"
+    }
+  ]
 }
 ```
 
@@ -82,23 +88,23 @@ Exemplo:
 
 Os clubes serão classificados de acordo com sua situação no futebol:
 
-| Situação       | Descrição                                                                  |
-| -------------- | -------------------------------------------------------------------------- |
-| `ativo`        | Clube com atividade no futebol profissional masculino.                     |
-| `licenciado`   | Clube com licença formal para interromper temporariamente suas atividades. |
-| `inativo`      | Clube sem atividade profissional masculina e sem licença formal vigente.   |
-| `extinto`      | Clube que encerrou definitivamente sua existência.                         |
-| `desconhecido` | Situação ainda não identificada.                                           |
+| Situação | Descrição |
+|---|---|
+| `ativo` | Clube com atividade no futebol profissional masculino. |
+| `licenciado` | Clube com licença formal para interromper temporariamente suas atividades. |
+| `inativo` | Clube sem atividade profissional masculina e sem licença formal vigente. |
+| `extinto` | Clube que encerrou definitivamente sua existência. |
+| `desconhecido` | Situação ainda não identificada. |
 
 ### Categorias
 
 Um clube poderá possuir uma ou mais categorias:
 
-| Categoria      | Descrição                       |
-| -------------- | ------------------------------- |
+| Categoria | Descrição |
+|---|---|
 | `profissional` | Futebol profissional masculino. |
-| `amador`       | Futebol masculino amador.       |
-| `base`         | Categorias de formação.         |
+| `amador` | Futebol masculino amador. |
+| `base` | Categorias de formação. |
 
 O cadastro contempla clubes que tiveram futebol profissional masculino em algum momento de sua história. As categorias representam as atividades identificadas para cada clube.
 
@@ -151,13 +157,13 @@ O repositório pode ser baixado em formato ZIP pela opção **Code → Download 
 
 ```bash
 # Clonar o repositório
-git clone https://github.com/SEU_USUARIO/br-football-database.git
+git clone https://github.com/alexvieirasj/br-football-database.git
 
 # Entrar no diretório
 cd br-football-database
 
 # Acessar os dados dos clubes
-cd data/clubes
+cd data
 ```
 
 Não é necessário instalar bibliotecas ou frameworks para consultar os arquivos JSON.
@@ -186,7 +192,7 @@ Lista de pessoas que contribuíram para este projeto:
 <table>
   <tr>
     <td align="center">
-      <a href="#">
+      <a href="https://github.com/alexvieirasj">
         <img src="https://avatars.githubusercontent.com/u/23263907" width="100px;" alt="Foto de Alex Vieira no GitHub"/><br>
         <sub>
           <b>Alex Vieira</b>
@@ -198,6 +204,6 @@ Lista de pessoas que contribuíram para este projeto:
 
 ## 📝 Licença
 
-Esse projeto está sob licença. Veja o arquivo [LICENÇA](LICENSE) para mais detalhes.
+Esse projeto está sob licença. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
-[⬆ Voltar ao topo](#title)
+[⬆ Voltar ao topo](#-brazilian-football-database-)
