@@ -16,26 +16,54 @@ A proposta é construir uma base de dados organizada, padronizada e gratuita, pe
 
 A base contempla clubes de diferentes estados, cidades e períodos históricos, incluindo clubes profissionais ativos, licenciados, inativos e extintos.
 
-Os dados serão disponibilizados no formato JSON, com possibilidade de utilização em aplicações, sistemas, pesquisas, plataformas esportivas e futuras APIs.
+Os dados serão disponibilizados no formato JSON, com uma base nacional contendo todos os clubes cadastrados e arquivos separados por estado, permitindo consultas e utilização em diferentes aplicações, sistemas, pesquisas, plataformas esportivas e futuras APIs.
 
 ## 🎯 Objetivos do projeto
 
 - Reunir clubes de futebol masculino de todos os estados brasileiros.
 - Incluir clubes existentes e históricos.
 - Identificar a situação atual de cada clube.
-- Padronizar as informações em um único arquivo JSON.
+- Padronizar as informações em arquivos JSON.
 - Disponibilizar os dados gratuitamente para a comunidade.
 - Permitir contribuições e correções por meio do GitHub.
 - Construir uma base que possa ser utilizada em diferentes aplicações.
 
 ## 📁 Estrutura do projeto
 
-Os dados serão organizados em um único arquivo JSON, contendo todos os clubes cadastrados.
+Os dados serão organizados em uma base nacional, contendo todos os clubes cadastrados, e arquivos individuais para cada estado brasileiro.
 
 ```text
 br-football-database/
 ├── data/
-│   └── clubes.json
+│   ├── brasil.json
+│   └── estados/
+│       ├── AC.json
+│       ├── AL.json
+│       ├── AP.json
+│       ├── AM.json
+│       ├── BA.json
+│       ├── CE.json
+│       ├── DF.json
+│       ├── ES.json
+│       ├── GO.json
+│       ├── MA.json
+│       ├── MT.json
+│       ├── MS.json
+│       ├── MG.json
+│       ├── PA.json
+│       ├── PB.json
+│       ├── PR.json
+│       ├── PE.json
+│       ├── PI.json
+│       ├── RJ.json
+│       ├── RN.json
+│       ├── RS.json
+│       ├── RO.json
+│       ├── RR.json
+│       ├── SC.json
+│       ├── SP.json
+│       ├── SE.json
+│       └── TO.json
 ├── schemas/
 │   └── clubes.schema.json
 ├── README.md
@@ -43,7 +71,9 @@ br-football-database/
 └── LICENSE
 ```
 
-Cada clube terá um identificador único e permanente, facilitando sua identificação e utilização em diferentes sistemas.
+O arquivo `brasil.json` reunirá todos os clubes cadastrados no projeto. Os arquivos dentro de `estados/` conterão apenas os clubes correspondentes a cada estado.
+
+Todos os arquivos seguirão o mesmo padrão de dados e utilizarão os mesmos identificadores únicos e permanentes para cada clube.
 
 ## 📋 Estrutura dos dados
 
@@ -103,10 +133,20 @@ Um clube poderá possuir uma ou mais categorias:
 | Categoria | Descrição |
 |---|---|
 | `profissional` | Futebol profissional masculino. |
-| `amador` | Futebol masculino amador. |
+| `amador` | Futebol masculino amador, desde que o clube tenha participado de pelo menos uma competição profissional organizada no âmbito do futebol gaúcho. |
 | `base` | Categorias de formação. |
 
-O cadastro contempla clubes que tiveram futebol profissional masculino em algum momento de sua história. As categorias representam as atividades identificadas para cada clube.
+**Critério para inclusão de clubes amadores:** serão considerados clubes que, mesmo sem manter ou nunca tendo mantido uma equipe profissional, tenham participado de alguma competição profissional do futebol estadual, em qualquer edição realizada.
+
+No Rio Grande do Sul, são exemplos de competições consideradas:
+
+- Copa FGF.
+- Copa Governador do Estado.
+- Divisões estaduais profissionais, incluindo suas diferentes divisões e edições históricas.
+
+A participação em competições exclusivamente amadoras, municipais ou regionais não será suficiente para inclusão nessa categoria.
+
+O cadastro contempla clubes que tiveram participação no futebol profissional masculino ou que atendam ao critério histórico de participação em competições profissionais estaduais. As categorias representam as atividades identificadas para cada clube.
 
 ## 🗺️ Abrangência
 
